@@ -1,16 +1,16 @@
-# endcord-chat-bot
-An extension for [endcord](https://github.com/sparklost/endcord) discord TUI client, that implements LLM-powered chatbot using llama-server or ollama.  
+# donacord-chat-bot
+An extension for [donacord](https://github.com/sparklost/donacord) discord TUI client, that implements LLM-powered chatbot using llama-server or ollama.  
 This extension is intended **for bots only**.  
 
 ## Installing
-See [official extensions documentation](https://github.com/sparklost/endcord/blob/main/docs/extensions.md#installing-extensions) for installing instructions.
+See [official extensions documentation](https://github.com/sparklost/donacord/blob/main/docs/extensions.md#installing-extensions) for installing instructions.
 Available options:
-- Git clone into `Extensions` directory located in endcord config directory.
-- Run `endcord -i https://github.com/sparklost/endcord-chat-bot`
-- Or use endcord client-side command `install_extension sparklost/endcord-chat-bot`
+- Git clone into `Extensions` directory located in donacord config directory.
+- Run `donacord -i https://github.com/sparklost/donacord-chat-bot`
+- Or use donacord client-side command `install_extension sparklost/donacord-chat-bot`
 
 ## Configuration
-All extension options are under `[main]` section in endcord config. This extension options are always prefixed with `ext_chat_bot_`.  
+All extension options are under `[main]` section in donacord config. This extension options are always prefixed with `ext_chat_bot_`.  
 Either ollama or llama-server is required to be running at configured address.
 
 ### Settings options
@@ -62,6 +62,6 @@ Either ollama or llama-server is required to be running at configured address.
 ## Disclaimer
 > [!WARNING]
 > Using third-party client is against Discord's Terms of Service and may cause your account to be banned!  
-> **Use endcord and/or this extension at your own risk!**  
+> **Use donacord and/or this extension at your own risk!**  
 > If this extension is modified, it may be used for harmful or unintended purposes.  
 > **The developer is not responsible for any misuse or for actions taken by users.**  
