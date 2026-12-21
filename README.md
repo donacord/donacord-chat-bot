@@ -1,13 +1,13 @@
 # donacord-chat-bot
-An extension for [donacord](https://github.com/sparklost/donacord) discord TUI client, that implements LLM-powered chatbot using llama-server or ollama.  
+An extension for [donacord](https://github.com/donacord/donacord) discord TUI client, that implements LLM-powered chatbot using llama-server or ollama.  
 This extension is intended **for bots only**.  
 
 ## Installing
-See [official extensions documentation](https://github.com/sparklost/donacord/blob/main/docs/extensions.md#installing-extensions) for installing instructions.
+See [official extensions documentation](https://github.com/donacord/donacord/blob/main/docs/extensions.md#installing-extensions) for installing instructions.
 Available options:
 - Git clone into `Extensions` directory located in donacord config directory.
-- Run `donacord -i https://github.com/sparklost/donacord-chat-bot`
-- Or use donacord client-side command `install_extension sparklost/donacord-chat-bot`
+- Run `donacord -i https://github.com/donacord/donacord-chat-bot`
+- Or use donacord client-side command `install_extension donacord/donacord-chat-bot`
 
 ## Configuration
 All extension options are under `[main]` section in donacord config. This extension options are always prefixed with `ext_chat_bot_`.  
