@@ -8,7 +8,7 @@ import time
 from urllib.parse import urlparse
 
 EXT_NAME = "LLM Chat Bot"
-EXT_VERSION = "0.4.5"
+EXT_VERSION = "0.4.6"
 EXT_DONACORD_VERSION = "1.6.0"
 EXT_DESCRIPTION = "An extension that turns discord bot into LLM chatbot through ollama or llama-server"
 EXT_SOURCE = "https://github.com/donacord/donacord-chat-bot"
