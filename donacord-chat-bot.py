@@ -5,6 +5,7 @@ import queue
 import re
 import threading
 import time
+from urllib.parse import urlparse
 
 EXT_NAME = "LLM Chat Bot"
 EXT_VERSION = "0.4.5"
@@ -36,9 +37,8 @@ class Extension:
         self.listen_channels = app.config.get("ext_chat_bot_listen_channels", [])
         self.listen_guilds = app.config.get("ext_chat_bot_listen_guilds", [])
 
-        self.server_host = app.config.get("ext_chat_bot_server_host", "localhost")
-        self.server_port = int(app.config.get("ext_chat_bot_server_port", 11434))
-        self.openrouter_token = app.config.get("ext_chat_bot_openrouter_token", None)
+        self.llm_url = app.config.get("ext_chat_bot_llm_url", None)
+        self.llm_token = app.config.get("ext_chat_bot_llm_token", None)
 
         self.model = app.config.get("ext_chat_bot_model", None)
         self.system_prompt = app.config.get("ext_chat_bot_system_prompt", "You are a helpful assistant")
@@ -85,47 +85,40 @@ class Extension:
 
 
     def query_llm(self, messages):
-        """OpenAI-compatible inference for Ollama, llama-server, and OpenRouter"""
-        payload = {
-            "model": self.model,
-            "messages": messages,
-            "max_tokens": self.limit_msg,
-            "temperature": self.temp,
-            "top_p": self.top_p,
-            "repetition_penalty": self.repeat_penalty,
-            "stream": False,
-        }
-        headers = {"Content-Type": "application/json"}
-        if self.openrouter_token:
-            host = "openrouter.ai"
-            port = 443
-            path = "/api/v1/chat/completions"
-            headers["Authorization"] = f"Bearer {self.openrouter_token}"
-            use_https = True
-        else:
-            host = self.server_host
-            port = self.server_port
-            path = "/v1/chat/completions"
-            use_https = False
-
+        """OpenAI-compatible chat completion on any endpoint, returns None on failure"""
+        conn = None
         try:
-            if use_https:
-                conn = http.client.HTTPSConnection(host, port)
-            else:
-                conn = http.client.HTTPConnection(host, port)
+            url = urlparse(self.llm_url)
+            https = url.scheme == "https"
+            path = (url.path or "/v1/chat/completions") + (f"?{url.query}" if url.query else "")
+            payload = {
+                "model": self.model,
+                "messages": messages,
+                "max_tokens": self.limit_msg,
+                "temperature": self.temp,
+                "top_p": self.top_p,
+                "stream": False,
+            }
+            if self.repeat_penalty is not None and "generativelanguage.googleapis.com" not in url.hostname:
+                payload["repetition_penalty"] = self.repeat_penalty
+            headers = {"Content-Type": "application/json"}
+            if self.llm_token:
+                headers["Authorization"] = f"Bearer {self.llm_token}"
+            conn_type = http.client.HTTPSConnection if https else http.client.HTTPConnection
+            conn = conn_type(url.hostname, url.port or (443 if https else 80), timeout=30)
             conn.request("POST", path, body=json.dumps(payload), headers=headers)
             res = conn.getresponse()
-            res_body = res.read().decode("utf-8")
-            conn.close()
-            data = json.loads(res_body)
-            if "choices" in data and len(data["choices"]) > 0:
-                reply = data["choices"][0].get("message", {}).get("content", "")
-                return reply if reply else "Error: Received empty string."
-            logger.error(f"Unexpected response structure: {data}")
-            return "Error: Unexpected API response format."
+            body = res.read().decode("utf-8")
+            if res.status >= 400:
+                logger.error(f"LLM HTTP {res.status} ({url.hostname}): {body}")
+                return None
+            return json.loads(body)["choices"][0]["message"]["content"].strip() or None
         except Exception as e:
             logger.error(f"LLM query failed: {e}")
-            return f"Internal server error! {e}"
+            return None
+        finally:
+            if conn:
+                conn.close()
 
 
     def worker(self):

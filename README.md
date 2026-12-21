@@ -39,15 +39,13 @@ Either ollama or llama-server is required to be running at configured address.
 - `ext_chat_bot_listen_guilds = []`  
     List of server IDs where to monitor messages. IDs must be strings (`"12345"`).
     Overrides `ext_notify_mention_listen_channel` if channels are from same server.
-- `ext_chat_bot_server_host = "localhost"`  
-    Address at which OpenAI-compatible llm server is running.
-- `ext_chat_bot_server_port = 11434`  
-    Port at which OpenAI-compatible llm server is running.
-- `ext_chat_bot_openrouter_token = None`  
-    OpenRouter bearer token string. This only overrides model for LLM inference, **NOT for embedding**.  
+- `ext_chat_bot_llm_url = "https://localhost:11434"`  
+    OpenAI-compatible interface address/url.
+- `ext_chat_bot_llm_token = None`  
+    OpenAI-compatible interface bearer token string. This only overrides model for LLM inference. **NOT for embedding**.  
     Embedding still has to be configured through ollama.
 - `ext_chat_bot_model = None`  
-    What LLM model to use, it mus be installed in the backend.
+    What LLM model to use, it mus be installed on the backend.
     Must be exact model name from `ollama list`.
 - `ext_chat_bot_system_prompt = SYSTEM_PROMPT`  
     System prompt for LLM. Default is:
